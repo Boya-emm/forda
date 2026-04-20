@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<style>
+body {
+  background: black;
+  color: rgb(219, 218, 218);
+  font-family: monospace;
+  font-size: 22px;
+  text-align: center;
+  padding-top: 100px;
+}
+</style>
+</head>
+<body>
+
+<div id="text"></div>
+
+<script>
+const lines = [
+  ["dg ort da tha nh sl yg yang nah...❤️", 70],
+  ["hasa pel lue tha da jit pjorb peak nh min jng jer sos...😓", 80],
+  ["cuz da eng jol jit sby nas...", 70],
+  ["tae na hz jng ham kor ham min ban dea...💔", 70],
+  ["kom phaii nh min s'ob da eng te nah...", 60],
+  ["nh men tae jon por theam...", 60],
+  ["sl kne oy dol jas na snb jit nh...", 60],
+  ["Pi nh ya...💔", 30],
+];
+
+let i = 0;
+let j = 0;
+
+function type() {
+  if (i < lines.length) {
+    let [text, speed] = lines[i];
+
+    if (j < text.length) {
+      document.getElementById("text").innerHTML += text[j];
+      j++;
+      setTimeout(type, speed);
+    } else {
+      document.getElementById("text").innerHTML += "<br><br>";
+      i++;
+      j = 0;
+      setTimeout(type, 500);
+    }
+  }
+}
+
+type();
+</script>
+
+</body>
+</html>
